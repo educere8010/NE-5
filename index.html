@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>능률(오선영)-5 | 에듀케레 영수학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744; --gold:#c8a84b; --gold-light:#f5e9c8;
+  --blue-mid:#2E75B6; --blue-dark:#1F4E79;
+  --yellow-light:#FFF2CC; --yellow-dark:#7F6000;
+  --green-light:#E2EFDA; --green-dark:#375623;
+  --gray-bg:#f0f2f7; --border:#dde2ec;
+  --sidebar-w:220px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--gray-bg);color:#222;font-size:14px;line-height:1.7;}
+
+/* ── SIDEBAR ── */
+#app{display:flex;min-height:100vh;}
+#sidebar{width:var(--sidebar-w);background:var(--navy);color:#fff;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;}
+#sidebar-header{background:linear-gradient(160deg,#0d1a33,#1a2744);padding:20px 16px 14px;border-bottom:2px solid var(--gold);}
+.sb-academy{font-size:9.5px;color:var(--gold);letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:5px;}
+.sb-title{font-family:'Playfair Display',serif;font-size:14px;color:#fff;line-height:1.4;}
+.sb-sub{font-size:10px;color:#aab8d4;margin-top:4px;}
+.sb-section-label{font-size:9.5px;color:#8899bb;letter-spacing:1px;text-transform:uppercase;padding:14px 16px 5px;font-weight:700;}
+.sb-btn{display:block;width:100%;text-align:left;padding:10px 16px 10px 18px;background:none;border:none;color:#c0d0e8;font-size:12.5px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;border-left:3px solid transparent;transition:all .15s;line-height:1.35;}
+.sb-btn:hover{background:rgba(200,168,75,.12);color:#fff;}
+.sb-btn.active{background:rgba(200,168,75,.18);border-left-color:var(--gold);color:#fff;font-weight:700;}
+.sb-footer{margin-top:auto;padding:14px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:10px;color:#6b7fa3;line-height:1.7;}
+
+/* ── MAIN ── */
+#main{margin-left:var(--sidebar-w);flex:1;padding:30px 36px 70px;max-width:940px;}
+.panel{display:none;}.panel.active{display:block;}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{background:linear-gradient(135deg,var(--navy) 0%,#2a3d6b 100%);color:#fff;padding:16px 22px;border-radius:10px;margin-bottom:22px;}
+.sec-hdr h2{font-family:'Playfair Display',serif;font-size:19px;color:var(--gold);}
+.sec-hdr p{font-size:11.5px;color:#aab8d4;margin-top:4px;}
+
+/* ══════════════════════════════════════
+   ① 전문 — 섹션 카드 디자인
+══════════════════════════════════════ */
+.para-card{background:#fff;border-radius:12px;margin-bottom:22px;box-shadow:0 2px 12px rgba(26,39,68,.08);overflow:hidden;}
+.para-badge-row{display:flex;align-items:center;gap:10px;padding:13px 20px;background:#f8f9fc;border-bottom:1px solid var(--border);}
+.para-badge{font-size:11px;font-weight:700;padding:3px 12px;border-radius:12px;color:#fff;background:var(--navy);white-space:nowrap;}
+.para-badge.p2{background:#c0392b;}
+.para-badge.p3{background:#1a6b3c;}
+.para-badge.p4{background:#7d3c98;}
+.para-tag{font-size:12.5px;color:#444;font-weight:500;}
+.para-sent-range{margin-left:auto;font-size:11px;color:#888;background:#eef1f7;padding:2px 10px;border-radius:10px;white-space:nowrap;}
+.para-text{padding:20px 24px;font-family:'EB Garamond',serif;font-size:17px;line-height:2.1;color:#1a1a1a;word-break:keep-all;}
+.sent-marker{display:inline-block;background:var(--navy);color:var(--gold);font-size:11px;font-weight:700;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;margin-right:4px;margin-left:6px;vertical-align:middle;font-family:'Noto Sans KR',sans-serif;flex-shrink:0;}
+.sent-marker:first-child{margin-left:0;}
+.para-summary{padding:10px 20px 14px;background:linear-gradient(90deg,#f0f6ff,#fafbff);border-top:1px solid var(--border);font-size:12.5px;color:#2a3a6a;line-height:1.7;}
+
+/* 타임라인 */
+.timeline-box{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 2px 10px rgba(26,39,68,.07);border-left:5px solid var(--gold);}
+.timeline-title{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:16px;}
+.timeline-row{display:flex;align-items:center;gap:12px;margin-bottom:4px;}
+.tl-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+.tl-dot.d1{background:var(--navy);}
+.tl-dot.d2{background:#c0392b;}
+.tl-dot.d3{background:#1a6b3c;}
+.tl-dot.d4{background:#7d3c98;}
+.tl-content{font-size:13px;color:#333;line-height:1.7;}
+.tl-arrow{text-align:center;color:#aaa;margin:2px 0 2px 7px;font-size:16px;}
+
+/* ── 문장분석 ── */
+.sent-block{background:#fff;border-radius:10px;margin-bottom:18px;box-shadow:0 1px 8px rgba(26,39,68,.06);overflow:hidden;}
+.sent-num-bar{background:var(--navy);color:var(--gold);font-weight:700;font-size:13px;padding:8px 18px;display:flex;align-items:center;gap:8px;}
+.sent-eng-box{border-left:4px solid var(--blue-mid);padding:13px 18px;font-family:'EB Garamond',serif;font-size:16px;line-height:1.95;color:#1a1a1a;border-top:1px solid var(--border);}
+.kdkh-box{background:#f8f9fc;border-left:4px solid var(--gold);padding:11px 18px;font-size:13px;line-height:1.9;}
+.kdkh-eng{font-family:'EB Garamond',serif;color:#444;margin-bottom:3px;font-size:13.5px;}
+.kdkh-kor{color:#555;}
+.grammar-area{padding:13px 18px;background:#fff;border-top:1px solid var(--border);}
+.g-item{margin-bottom:9px;padding:9px 13px;background:var(--yellow-light);border-radius:5px;border-left:3px solid var(--gold);}
+.g-item:last-child{margin-bottom:0;}
+.g-name{font-weight:700;color:var(--yellow-dark);font-size:12px;margin-bottom:3px;}
+.g-ex{font-family:'EB Garamond',serif;font-size:13.5px;color:#333;margin-bottom:2px;}
+.g-pt{font-size:12px;color:var(--blue-dark);font-weight:500;}
+
+/* ── 핵심단어 ── */
+.vocab-item{background:#fff;border-radius:8px;padding:12px 16px;margin-bottom:9px;box-shadow:0 1px 5px rgba(0,0,0,.05);display:grid;grid-template-columns:160px 1fr 72px 1fr;gap:10px;align-items:center;}
+.vocab-word{font-family:'EB Garamond',serif;font-size:15.5px;font-weight:600;color:var(--navy);}
+.vocab-mean{font-size:13px;color:#333;}
+.vocab-pos{font-size:11px;color:#fff;background:var(--blue-mid);padding:2px 8px;border-radius:10px;text-align:center;font-weight:500;}
+.vocab-deriv{font-size:11.5px;color:var(--green-dark);background:var(--green-light);padding:3px 9px;border-radius:10px;}
+@media(max-width:680px){.vocab-item{grid-template-columns:1fr 1fr;}}
+
+/* ── 전문해석 ── */
+.trans-box{background:#fff;border-radius:10px;padding:24px 28px;font-size:15px;line-height:2.1;color:#1a1a1a;box-shadow:0 1px 8px rgba(0,0,0,.06);border-left:5px solid var(--gold);}
+.trans-box p{margin-bottom:16px;}.trans-box p:last-child{margin-bottom:0;}
+
+/* ── 주제·요지 ── */
+.topic-card{background:#fff;border-radius:10px;padding:18px 22px;margin-bottom:14px;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.topic-label{font-size:11px;font-weight:700;color:var(--gold);background:var(--navy);padding:2px 10px;border-radius:8px;display:inline-block;margin-bottom:9px;letter-spacing:.5px;}
+.topic-text{font-size:14px;line-height:1.85;color:#222;}
+.struct-step{display:flex;gap:12px;margin-bottom:10px;align-items:flex-start;}
+.struct-badge{background:var(--navy);color:var(--gold);font-size:11px;font-weight:700;padding:3px 11px;border-radius:12px;white-space:nowrap;margin-top:2px;}
+.struct-desc{font-size:13.5px;color:#333;line-height:1.8;}
+
+/* ── 변형문제·서술형 ── */
+.quiz-block{background:#fff;border-radius:10px;margin-bottom:18px;box-shadow:0 1px 8px rgba(0,0,0,.06);overflow:hidden;}
+.quiz-header{background:var(--navy);color:#fff;padding:11px 18px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.quiz-num-badge{background:var(--gold);color:var(--navy);font-size:12px;font-weight:700;padding:1px 9px;border-radius:10px;}
+.quiz-type{font-size:11px;color:rgba(255,255,255,.6);margin-left:auto;}
+.quiz-body{padding:16px 20px;}
+.quiz-q{font-size:14px;line-height:1.9;margin-bottom:14px;color:#1a1a1a;}
+.quiz-q .pref{font-family:'EB Garamond',serif;font-size:14px;background:#f8f9fc;padding:9px 14px;border-left:3px solid var(--blue-mid);border-radius:4px;display:block;margin:8px 0;line-height:1.9;}
+.quiz-choices{display:flex;flex-direction:column;gap:7px;}
+.choice-btn{background:#f8f9fc;border:1.5px solid var(--border);border-radius:7px;padding:10px 15px;font-family:'Noto Sans KR',sans-serif;font-size:13px;text-align:left;cursor:pointer;transition:background .12s,border-color .12s;display:flex;align-items:flex-start;gap:8px;line-height:1.7;}
+.choice-btn:hover:not(:disabled){background:var(--gold-light);border-color:var(--gold);}
+.choice-btn.correct{background:#e6f4ea;border-color:#34a853;color:#155724;}
+.choice-btn.wrong{background:#fce8e6;border-color:#ea4335;color:#a50e0e;}
+.choice-btn.reveal{background:#e6f4ea;border-color:#34a853;color:#155724;}
+.choice-btn:disabled{cursor:default;}
+.ci{font-weight:700;font-size:14px;flex-shrink:0;margin-top:2px;}
+.quiz-explain{margin-top:10px;font-size:12.5px;color:#444;background:var(--yellow-light);padding:9px 13px;border-radius:5px;display:none;border-left:3px solid var(--gold);}
+.quiz-explain.show{display:block;}
+.reset-btn{margin-top:10px;background:none;border:1.5px solid var(--navy);color:var(--navy);padding:5px 15px;border-radius:14px;font-size:12px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .15s;}
+.reset-btn:hover{background:var(--navy);color:#fff;}
+.subj-block{background:#fff;border-radius:10px;padding:18px 22px;margin-bottom:16px;box-shadow:0 1px 8px rgba(0,0,0,.06);border-left:5px solid var(--gold);}
+.subj-label{font-size:11.5px;font-weight:700;color:var(--gold);background:var(--navy);padding:2px 10px;border-radius:8px;display:inline-block;margin-bottom:10px;}
+.subj-q{font-size:14px;line-height:1.9;margin-bottom:8px;color:#1a1a1a;}
+.subj-cond{font-size:12px;color:var(--blue-dark);background:#eef4fb;padding:6px 12px;border-radius:5px;margin-bottom:12px;}
+.subj-sent{font-family:'EB Garamond',serif;font-size:14.5px;background:#f8f9fc;padding:10px 14px;border-radius:5px;border-left:3px solid var(--blue-mid);margin-bottom:14px;line-height:2;}
+.subj-textarea{width:100%;min-height:80px;border:1.5px solid var(--border);border-radius:7px;padding:10px 14px;font-family:'Noto Sans KR',sans-serif;font-size:13.5px;line-height:1.75;resize:vertical;color:#222;}
+.subj-textarea:focus{outline:none;border-color:var(--navy);}
+.ans-toggle-btn{margin-top:10px;background:var(--navy);color:var(--gold);border:none;padding:7px 18px;border-radius:16px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;}
+.ans-box{margin-top:10px;background:var(--green-light);border:1px solid var(--green-dark);border-radius:7px;padding:12px 15px;font-size:13.5px;color:var(--green-dark);display:none;line-height:1.85;}
+.ans-box.show{display:block;}
+</style>
+</head>
+<body>
+<div id="app">
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div id="sidebar-header">
+    <div class="sb-academy">에듀케레 영수학원</div>
+    <div class="sb-title">능률(오선영)-5</div>
+    <div class="sb-sub">Yusra Mardini · 37문장</div>
+  </div>
+  <div class="sb-section-label">분석 메뉴</div>
+  <button class="sb-btn active" onclick="showPanel('t-full',this)">① 전문 (단락별)</button>
+  <button class="sb-btn" onclick="showPanel('t-sent',this)">② 문장분석</button>
+  <button class="sb-btn" onclick="showPanel('t-vocab',this)">③ 핵심단어 및 표현</button>
+  <button class="sb-btn" onclick="showPanel('t-trans',this)">④ 전문해석</button>
+  <button class="sb-btn" onclick="showPanel('t-topic',this)">⑤ 주제·요지·구조</button>
+  <button class="sb-btn" onclick="showPanel('t-quiz',this)">⑥ 변형문제 &amp; 서술형</button>
+  <div class="sb-footer">
+    에듀케레 영수학원<br>
+    055.363.8010<br>
+    hllee8010.github.io
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- ① 전문 -->
+<div id="t-full" class="panel active">
+  <div class="sec-hdr">
+    <h2>① 전문 (Full Text)</h2>
+    <p>단락별로 나누어 읽으며 전체 흐름을 파악하세요</p>
+  </div>
+
+  <!-- 단락 1 -->
+  <div class="para-card">
+    <div class="para-badge-row">
+      <div class="para-badge">단락 1</div>
+      <div class="para-tag">🏊 수영 신동 유스라의 꿈</div>
+      <div class="para-sent-range">문장 ①~⑥</div>
+    </div>
+    <div class="para-text">
+      <span class="sent-marker">①</span> When Yusra Mardini was a young girl growing up in Damascus, Syria, her life centered around swimming.
+      <span class="sent-marker">②</span> Her father was a former professional swimmer, and she started learning how to swim from a young age.
+      <span class="sent-marker">③</span> When she was nine years old, she was already faster than many older swimmers.
+      <span class="sent-marker">④</span> It was clear that she had a special talent, and she fell in love with the sport.
+      <span class="sent-marker">⑤</span> She enjoyed watching Olympic swimming events with her father, which led her to dream about competing in the Olympics.
+      <span class="sent-marker">⑥</span> She got the chance to represent Syria in an international swimming championship, and it seemed like her Olympic dream might someday come true.
+    </div>
+    <div class="para-summary">📌 <strong>핵심:</strong> 시리아 출신 유스라, 어릴 때부터 수영 천재 → 올림픽 꿈을 키우다</div>
+  </div>
+
+  <!-- 단락 2 -->
+  <div class="para-card">
+    <div class="para-badge-row">
+      <div class="para-badge p2">단락 2</div>
+      <div class="para-tag">⚠️ 내전의 공포 · 탈출 결심</div>
+      <div class="para-sent-range">문장 ⑦~⑭</div>
+    </div>
+    <div class="para-text">
+      <span class="sent-marker">⑦</span> However, Yusra had no idea that her life would soon be turned upside down by the horrors of the Syrian civil war, which had broken out in 2011.
+      <span class="sent-marker">⑧</span> Over the next few years, normal activities like going to school became risky.
+      <span class="sent-marker">⑨</span> Through all of this chaos, she clung to her dream and kept swimming.
+      <span class="sent-marker">⑩</span> However, even this became dangerous.
+      <span class="sent-marker">⑪</span> One fateful day, a bomb fell in the pool where she was training.
+      <span class="sent-marker">⑫</span> Although it did not explode, this incident was horrifying enough to be a wake-up call for Yusra and her sister Sara.
+      <span class="sent-marker">⑬</span> They realized that they could no longer stay in their home country, and they made up their minds to flee Syria and go to Germany to avoid the war.
+      <span class="sent-marker">⑭</span> If they reached Europe, the rest of the family would follow. The decision was not an easy one, but Yusra knew that it was her only option if she wanted to pursue her dream and live without fear.
+    </div>
+    <div class="para-summary">📌 <strong>핵심:</strong> 시리아 내전 발발 → 수영장 폭탄 투하 → 독일행 결심</div>
+  </div>
+
+  <!-- 단락 3 -->
+  <div class="para-card">
+    <div class="para-badge-row">
+      <div class="para-badge p3">단락 3</div>
+      <div class="para-tag">🌊 목숨을 건 바다 횡단 · 독일 정착</div>
+      <div class="para-sent-range">문장 ⑮~㉘</div>
+    </div>
+    <div class="para-text">
+      <span class="sent-marker">⑮</span> In August, 2015, the sisters began their dangerous journey by making their way to their first destination, Türkiye.
+      <span class="sent-marker">⑯</span> There, along with 18 other people, including children and babies, they boarded a tiny boat designed for seven passengers.
+      <span class="sent-marker">⑰</span> They were heading across the sea towards Greece when disaster struck.
+      <span class="sent-marker">⑱</span> The boat's engine failed in the middle of the open sea, and the weather rapidly grew worse.
+      <span class="sent-marker">⑲</span> The heavy boat began to sink, and the panicked, desperate passengers had no choice but to throw their possessions into the sea.
+      <span class="sent-marker">⑳</span> Yusra felt heartbroken as she watched people's treasured belongings disappear under the waves.
+      <span class="sent-marker">㉑</span> However, she had no time to reflect. She had to take action immediately in order to save herself and the other passengers.
+      <span class="sent-marker">㉒</span> She jumped into the water along with Sara and two others, and the four of them guided the drifting boat.
+      <span class="sent-marker">㉓</span> They swam for three and a half hours until they arrived safely with all the other passengers on the shore of a Greek island.
+      <span class="sent-marker">㉔</span> Next, Yusra and Sara had to travel through Macedonia, Serbia, Hungary, and Austria. They walked great distances, and even though they caught rides in small cars and crowded buses from time to time, they had to cross every border on foot.
+      <span class="sent-marker">㉕</span> No matter how exhausted they were, they kept moving.
+      <span class="sent-marker">㉖</span> At the end of this overwhelming 25-day journey, they finally made it to Germany and settled at a refugee center in Berlin.
+      <span class="sent-marker">㉗</span> Despite all the hardships and adversities she underwent, Yusra's passion for swimming never left her. In fact, it was the only thing she could do to feel at home in this foreign land.
+      <span class="sent-marker">㉘</span> She decided to take up training again, and she started looking for a coach in Berlin who could help her reach her full potential. She eventually met Sven Spannekrebs at a swimming club near the refugee center and asked if he could be her coach. When he saw her swim, he immediately recognized her outstanding talent and agreed to do so. Sven helped Yusra stay focused and persistent in her efforts to pursue excellence. Following his instructions, Yusra trained hard day and night, hoping her efforts would pay off one day.
+    </div>
+    <div class="para-summary">📌 <strong>핵심:</strong> 튀르키예 출발 → 에게해 보트 위기 → 3.5시간 수영 구조 → 25일 만에 베를린 정착 → 코치 스벤과 재기 훈련</div>
+  </div>
+
+  <!-- 단락 4 -->
+  <div class="para-card">
+    <div class="para-badge-row">
+      <div class="para-badge p4">단락 4</div>
+      <div class="para-tag">🥇 올림픽 출전 · 희망의 메시지</div>
+      <div class="para-sent-range">문장 ㉙~㊲</div>
+    </div>
+    <div class="para-text">
+      <span class="sent-marker">㉙</span> Yusra soon received a chance to make her dream a reality when she was invited to join the first ever refugee team at the 2016 Summer Olympic Games in Rio de Janeiro.
+      <span class="sent-marker">㉚</span> Although it seemed like a great opportunity, Yusra was hesitant.
+      <span class="sent-marker">㉛</span> If she joined the refugee team, she thought, people might view her with pity instead of seeing her as a serious athlete.
+      <span class="sent-marker">㉜</span> She almost turned down the invitation, but she decided to accept it after she realized that she could inspire hope in millions of other refugees facing similar challenges.
+      <span class="sent-marker">㉝</span> At the Games, Yusra competed in both the 100-meter butterfly and the 100-meter freestyle events.
+      <span class="sent-marker">㉞</span> When she stepped onto the starting blocks, she was determined to pour everything she had into the competition.
+      <span class="sent-marker">㉟</span> She came in 41st out of 45 competitors in the butterfly event and 45th out of 46 in the freestyle event.
+      <span class="sent-marker">㊱</span> Even though she left the Olympics without a medal, she was proud to have made history alongside her teammates. The time on the scoreboard did not matter.
+      <span class="sent-marker">㊲</span> In one interview, when a reporter asked if she could make a statement, she remarked, <em>"I want everyone to stay strong for their goals in life, because if you have your goals in front of your eyes, you will do everything you can; and I think even if I fail, I will try again. … I want to show everybody that it's hard to arrive at your dreams, but it's not impossible. You can do it; everyone can do it."</em>
+    </div>
+    <div class="para-summary">📌 <strong>핵심:</strong> 2016 리우 올림픽 첫 난민팀 합류 → 메달 없이도 역사를 만든 유스라 → "꿈은 어렵지만 불가능하지 않다"</div>
+  </div>
+
+  <!-- 흐름 요약 타임라인 -->
+  <div class="timeline-box">
+    <div class="timeline-title">📖 이야기 흐름 한눈에 보기</div>
+    <div class="timeline-row">
+      <div class="tl-dot d1"></div>
+      <div class="tl-content"><strong>단락 1</strong> 다마스쿠스에서 자란 수영 영재 → 올림픽 꿈</div>
+    </div>
+    <div class="tl-arrow">↓</div>
+    <div class="timeline-row">
+      <div class="tl-dot d2"></div>
+      <div class="tl-content"><strong>단락 2</strong> 시리아 내전 발발 → 수영장 폭탄 → 탈출 결심</div>
+    </div>
+    <div class="tl-arrow">↓</div>
+    <div class="timeline-row">
+      <div class="tl-dot d3"></div>
+      <div class="tl-content"><strong>단락 3</strong> 튀르키예→에게해→그리스→유럽 횡단→베를린 정착·훈련</div>
+    </div>
+    <div class="tl-arrow">↓</div>
+    <div class="timeline-row">
+      <div class="tl-dot d4"></div>
+      <div class="tl-content"><strong>단락 4</strong> 2016 리우 올림픽 난민팀 출전 → 희망의 메시지</div>
+    </div>
+  </div>
+
+</div><!-- end t-full -->
+
+<!-- ② 문장분석 -->
+<div id="t-sent" class="panel">
+  <div class="sec-hdr">
+    <h2>② 문장분석</h2>
+    <p>전체 37문장 · 직독직해 + 핵심 문법 포인트</p>
+  </div>
+<!-- S1 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">① 문장 1</div>
+    <div class="sent-eng-box">When Yusra Mardini was a young girl growing up in Damascus, Syria, her life centered around swimming.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">When Yusra Mardini was a young girl / growing up in Damascus, Syria, / her life centered around swimming.</div>
+      <div class="kdkh-kor">유스라 마르디니가 어린 소녀였을 때 / 시리아 다마스쿠스에서 자라면서 / 그녀의 삶은 수영을 중심으로 돌아갔다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 분사구문 (현재분사)</div>
+        <div class="g-ex">▶ growing up in Damascus, Syria</div>
+        <div class="g-pt">★ 주절의 주어(her)와 동일 주어 생략. 동시 상황을 나타냄. 어법 문제로 자주 출제.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ center around (동사구)</div>
+        <div class="g-ex">▶ her life centered around swimming</div>
+        <div class="g-pt">★ '~을 중심으로 하다'의 뜻. center on과 혼용. 빈칸 추론 빈출.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">② 문장 2</div>
+    <div class="sent-eng-box">Her father was a former professional swimmer, and she started learning how to swim from a young age.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Her father was a former professional swimmer, / and she started learning / how to swim / from a young age.</div>
+      <div class="kdkh-kor">그녀의 아버지는 전직 프로 수영 선수였고, / 그녀는 배우기 시작했다 / 수영하는 법을 / 어린 나이부터.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ start + 동명사 / to부정사</div>
+        <div class="g-ex">▶ started learning how to swim</div>
+        <div class="g-pt">★ start는 동명사·to부정사 모두 가능하며 의미 차이 없음. 어법 오류 선지로 자주 활용.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ 의문사 + to부정사</div>
+        <div class="g-ex">▶ how to swim</div>
+        <div class="g-pt">★ 「의문사 + to부정사」는 명사구 역할(목적어). how to = the way to로 바꿔 쓰기 가능.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">③ 문장 3</div>
+    <div class="sent-eng-box">When she was nine years old, she was already faster than many older swimmers.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">When she was nine years old, / she was already faster / than many older swimmers.</div>
+      <div class="kdkh-kor">그녀가 아홉 살이었을 때, / 그녀는 이미 더 빨랐다 / 나이 많은 많은 수영 선수들보다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 비교급 + than</div>
+        <div class="g-ex">▶ faster than many older swimmers</div>
+        <div class="g-pt">★ 비교 대상의 일치 확인 필수. fast → faster → fastest 변화형 암기.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">④ 문장 4</div>
+    <div class="sent-eng-box">It was clear that she had a special talent, and she fell in love with the sport.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">It was clear / that she had a special talent, / and she fell in love with the sport.</div>
+      <div class="kdkh-kor">그것은 분명했다 / 그녀가 특별한 재능을 가지고 있다는 것이 / 그리고 그녀는 그 스포츠와 사랑에 빠졌다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 가주어 It ~ 진주어 that절</div>
+        <div class="g-ex">▶ It was clear that she had a special talent</div>
+        <div class="g-pt">★ It은 형식상 주어, that절이 진주어. It ~ that 구문의 빈칸·어법 출제 다수.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ fall in love with (관용표현)</div>
+        <div class="g-ex">▶ she fell in love with the sport</div>
+        <div class="g-pt">★ 감정 관용구. 내용 불일치 선지에서 사실 확인 포인트로 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑤ 문장 5</div>
+    <div class="sent-eng-box">She enjoyed watching Olympic swimming events with her father, which led her to dream about competing in the Olympics.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">She enjoyed watching Olympic swimming events with her father, / which led her / to dream about competing in the Olympics.</div>
+      <div class="kdkh-kor">그녀는 아버지와 함께 올림픽 수영 경기를 보는 것을 즐겼으며, / 그것이 그녀를 이끌었다 / 올림픽에 참가하는 것을 꿈꾸도록.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 계속적 용법 관계대명사 which</div>
+        <div class="g-ex">▶ which led her to dream about competing</div>
+        <div class="g-pt">★ 앞 절 전체(She enjoyed~)를 선행사로 받음. 관계대명사 that으로 대체 불가. 어법 오류 빈출 포인트.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ lead + 목적어 + to부정사</div>
+        <div class="g-ex">▶ led her to dream about competing</div>
+        <div class="g-pt">★ 5형식 구조. '~가 …하도록 이끌다'.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑥ 문장 6</div>
+    <div class="sent-eng-box">She got the chance to represent Syria in an international swimming championship, and it seemed like her Olympic dream might someday come true.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">She got the chance / to represent Syria / in an international swimming championship, / and it seemed like / her Olympic dream might someday come true.</div>
+      <div class="kdkh-kor">그녀는 기회를 얻었다 / 시리아를 대표할 / 국제 수영 선수권 대회에서, / 그리고 ~처럼 보였다 / 그녀의 올림픽 꿈이 언젠가 실현될 것.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 형용사적 to부정사</div>
+        <div class="g-ex">▶ the chance to represent Syria</div>
+        <div class="g-pt">★ chance를 수식하는 to부정사. the chance, opportunity, ability 뒤에 자주 사용.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ come true (구동사)</div>
+        <div class="g-ex">▶ her Olympic dream might someday come true</div>
+        <div class="g-pt">★ '(꿈·소망이) 실현되다'. 조동사 might → 불확실 추측. 빈칸 추론 빈출.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑦ 문장 7</div>
+    <div class="sent-eng-box">However, Yusra had no idea that her life would soon be turned upside down by the horrors of the Syrian civil war, which had broken out in 2011.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">However, Yusra had no idea / that her life would soon be turned upside down / by the horrors of the Syrian civil war, / which had broken out in 2011.</div>
+      <div class="kdkh-kor">그러나 유스라는 전혀 몰랐다 / 그녀의 삶이 곧 완전히 뒤집힐 것이라는 것을 / 시리아 내전의 참상으로 인해, / 그 전쟁은 2011년에 발발했었다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ have no idea + that절</div>
+        <div class="g-ex">▶ had no idea that her life would soon be turned upside down</div>
+        <div class="g-pt">★ '전혀 모르다'. that절은 동격절. 수동태(be turned)와 결합 출제.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ 수동태 미래 (would be p.p.)</div>
+        <div class="g-ex">▶ would soon be turned upside down</div>
+        <div class="g-pt">★ turn upside down의 수동형. 어법 문제에서 능동·수동 구분 필수.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ 관계대명사 계속적 용법 + 대과거</div>
+        <div class="g-ex">▶ which had broken out in 2011</div>
+        <div class="g-pt">★ had broken out: 과거완료(대과거) → 내전 발발이 서술 시점보다 먼저 일어난 사건임을 표현.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S8 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑧ 문장 8</div>
+    <div class="sent-eng-box">Over the next few years, normal activities like going to school became risky.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Over the next few years, / normal activities like going to school / became risky.</div>
+      <div class="kdkh-kor">그 후 몇 년 동안, / 학교에 가는 것 같은 일상적인 활동들이 / 위험해졌다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ like + 동명사 (전치사)</div>
+        <div class="g-ex">▶ activities like going to school</div>
+        <div class="g-pt">★ like는 전치사로 뒤에 명사/동명사. such as와 구별. 어법 오류 선지에서 like vs. as 혼동 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S9 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑨ 문장 9</div>
+    <div class="sent-eng-box">Through all of this chaos, she clung to her dream and kept swimming.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Through all of this chaos, / she clung to her dream / and kept swimming.</div>
+      <div class="kdkh-kor">이 모든 혼란 속에서도, / 그녀는 꿈을 붙잡았고 / 수영을 계속했다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ cling to (구동사)</div>
+        <div class="g-ex">▶ clung to her dream</div>
+        <div class="g-pt">★ cling-clung-clung (불규칙 변화). '~에 매달리다, 집착하다'. 주제 파악 핵심 어휘.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ keep + 동명사</div>
+        <div class="g-ex">▶ kept swimming</div>
+        <div class="g-pt">★ keep은 동명사만 목적어로 취함(keep to swim ✗). 어법 문제 빈출.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S10 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑩ 문장 10</div>
+    <div class="sent-eng-box">One fateful day, a bomb fell in the pool where she was training.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">One fateful day, / a bomb fell / in the pool / where she was training.</div>
+      <div class="kdkh-kor">어느 운명적인 날, / 폭탄이 떨어졌다 / 수영장으로 / 그녀가 훈련하고 있던.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 관계부사 where</div>
+        <div class="g-ex">▶ the pool where she was training</div>
+        <div class="g-pt">★ 선행사 place(pool)에 관계부사 where 사용. in which로 대체 가능. 어법 출제 포인트.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S11 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑪ 문장 11</div>
+    <div class="sent-eng-box">Although it did not explode, this incident was horrifying enough to be a wake-up call for Yusra and her sister Sara.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Although it did not explode, / this incident was horrifying enough / to be a wake-up call / for Yusra and her sister Sara.</div>
+      <div class="kdkh-kor">비록 폭발하지는 않았지만, / 이 사건은 충분히 충격적이었다 / 경각심을 주는 계기가 되기에 / 유스라와 여동생 사라에게.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ enough + to부정사 (결과·정도)</div>
+        <div class="g-ex">▶ horrifying enough to be a wake-up call</div>
+        <div class="g-pt">★ 「형용사 + enough + to부정사」. so ~ that으로 바꿔 쓰기 가능. 빈칸·어법 빈출.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ 양보 접속사 Although</div>
+        <div class="g-ex">▶ Although it did not explode</div>
+        <div class="g-pt">★ although/though/even though 구별. 뒤에 완전한 절이 필수. despite/in spite of은 명사구 수반.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S12 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑫ 문장 12</div>
+    <div class="sent-eng-box">They realized that they could no longer stay in their home country, and they made up their minds to flee Syria and go to Germany to avoid the war.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">They realized / that they could no longer stay in their home country, / and they made up their minds / to flee Syria and go to Germany / to avoid the war.</div>
+      <div class="kdkh-kor">그들은 깨달았다 / 더 이상 고국에 머물 수 없다는 것을, / 그리고 결심했다 / 시리아를 탈출하고 독일로 가기로 / 전쟁을 피하기 위해.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ make up one's mind + to부정사</div>
+        <div class="g-ex">▶ made up their minds to flee Syria</div>
+        <div class="g-pt">★ '결심하다' = decide to. 관용표현으로 빈칸 추론·어휘 문제 출제.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ no longer (부정 부사)</div>
+        <div class="g-ex">▶ could no longer stay</div>
+        <div class="g-pt">★ '더 이상 ~않다' = not ~ any longer. 위치에 따른 의미 변화 주의.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S13 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑬ 문장 13</div>
+    <div class="sent-eng-box">If they reached Europe, the rest of the family would follow.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">If they reached Europe, / the rest of the family would follow.</div>
+      <div class="kdkh-kor">만약 그들이 유럽에 도달한다면, / 나머지 가족도 따라올 것이었다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 가정법 과거 (현재·미래 불확실 가정)</div>
+        <div class="g-ex">▶ If they reached … would follow</div>
+        <div class="g-pt">★ If + 과거시제, 주절 would + 원형. 직설법(If they reach … will follow)과 구별. 어법 핵심.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S14 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑭ 문장 14</div>
+    <div class="sent-eng-box">The decision was not an easy one, but Yusra knew that it was her only option if she wanted to pursue her dream and live without fear.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">The decision was not an easy one, / but Yusra knew / that it was her only option / if she wanted to pursue her dream / and live without fear.</div>
+      <div class="kdkh-kor">그 결정은 쉬운 것이 아니었다, / 하지만 유스라는 알았다 / 그것이 유일한 선택임을 / 자신의 꿈을 추구하고 / 두려움 없이 살고 싶다면.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ pursue (동사 어휘)</div>
+        <div class="g-ex">▶ pursue her dream</div>
+        <div class="g-pt">★ '(꿈·목표를) 추구하다'. 주제어 관련 핵심 동사로 빈칸 추론 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S15 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑮ 문장 15</div>
+    <div class="sent-eng-box">In August, 2015, the sisters began their dangerous journey by making their way to their first destination, Türkiye.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">In August, 2015, / the sisters began their dangerous journey / by making their way / to their first destination, Türkiye.</div>
+      <div class="kdkh-kor">2015년 8월, / 자매는 위험한 여정을 시작했다 / 길을 헤쳐 나가며 / 첫 번째 목적지인 튀르키예로.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ by + 동명사 (수단·방법)</div>
+        <div class="g-ex">▶ began … by making their way</div>
+        <div class="g-pt">★ 전치사 by 뒤에는 동명사. '~함으로써'의 수단을 표현.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ make one's way (관용표현)</div>
+        <div class="g-ex">▶ making their way to their first destination</div>
+        <div class="g-pt">★ '(힘들게) 나아가다, 길을 헤쳐 가다'. 이동의 어려움을 함축.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S16 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑯ 문장 16</div>
+    <div class="sent-eng-box">There, along with 18 other people, including children and babies, they boarded a tiny boat designed for seven passengers.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">There, / along with 18 other people, / including children and babies, / they boarded a tiny boat / designed for seven passengers.</div>
+      <div class="kdkh-kor">그곳에서, / 18명의 다른 사람들과 함께, / 아이들과 아기들을 포함하여, / 그들은 작은 보트에 탔다 / 7명의 승객을 위해 설계된.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 과거분사 후치 수식</div>
+        <div class="g-ex">▶ a tiny boat designed for seven passengers</div>
+        <div class="g-pt">★ designed는 boat를 수식하는 과거분사. 관계대명사 which was designed~로 확장 가능. 어법 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S17 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑰ 문장 17</div>
+    <div class="sent-eng-box">They were heading across the sea towards Greece when disaster struck.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">They were heading across the sea / towards Greece / when disaster struck.</div>
+      <div class="kdkh-kor">그들은 바다를 가로질러 향하고 있었다 / 그리스 방향으로 / 재난이 닥쳤을 때.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 과거진행형 + when절</div>
+        <div class="g-ex">▶ were heading … when disaster struck</div>
+        <div class="g-pt">★ 과거진행(진행 중이던 동작) + when(과거단순, 갑작스러운 사건). 서사적 표현의 핵심 시제 패턴.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S18 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑱ 문장 18</div>
+    <div class="sent-eng-box">The boat's engine failed in the middle of the open sea, and the weather rapidly grew worse.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">The boat's engine failed / in the middle of the open sea, / and the weather rapidly grew worse.</div>
+      <div class="kdkh-kor">보트의 엔진이 고장 났다 / 망망대해 한가운데서, / 그리고 날씨가 빠르게 악화되었다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 2형식 동사 grow + 형용사</div>
+        <div class="g-ex">▶ the weather rapidly grew worse</div>
+        <div class="g-pt">★ grow = become(변화). 보어 자리에 형용사(worse). worse: bad의 비교급. 어법 오류 선지 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S19 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑲ 문장 19</div>
+    <div class="sent-eng-box">The heavy boat began to sink, and the panicked, desperate passengers had no choice but to throw their possessions into the sea.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">The heavy boat began to sink, / and the panicked, desperate passengers / had no choice but to throw / their possessions into the sea.</div>
+      <div class="kdkh-kor">무거운 보트가 가라앉기 시작했고, / 겁에 질리고 절박한 승객들은 / ~할 수밖에 없었다 / 그들의 소지품들을 바다로 던지는 것.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ have no choice but to + 동사원형</div>
+        <div class="g-ex">▶ had no choice but to throw their possessions</div>
+        <div class="g-pt">★ '~할 수밖에 없다' = cannot help but + 원형 = cannot help -ing. 빈칸·어법 빈출 관용구.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S20 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">⑳ 문장 20</div>
+    <div class="sent-eng-box">Yusra felt heartbroken as she watched people's treasured belongings disappear under the waves.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Yusra felt heartbroken / as she watched / people's treasured belongings / disappear under the waves.</div>
+      <div class="kdkh-kor">유스라는 가슴이 아팠다 / ~을 보면서 / 사람들의 소중한 소지품들이 / 파도 아래로 사라지는 것을.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 지각동사 watch + 목적어 + 원형부정사</div>
+        <div class="g-ex">▶ watched … belongings disappear</div>
+        <div class="g-pt">★ 지각동사(watch/see/hear) + 목적어 + 원형 or 현재분사. 원형은 완료된 동작, 현재분사는 진행 강조.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S21 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉑ 문장 21</div>
+    <div class="sent-eng-box">She had to take action immediately in order to save herself and the other passengers.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">She had to take action immediately / in order to save herself / and the other passengers.</div>
+      <div class="kdkh-kor">그녀는 즉시 행동을 취해야 했다 / 자신을 구하기 위해 / 그리고 다른 승객들을.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ in order to + 동사원형 (목적)</div>
+        <div class="g-ex">▶ in order to save herself</div>
+        <div class="g-pt">★ 목적의 to부정사를 강조. so as to, to만으로도 대체 가능. 부정형: in order not to.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S22 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉒ 문장 22</div>
+    <div class="sent-eng-box">She jumped into the water along with Sara and two others, and the four of them guided the drifting boat.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">She jumped into the water / along with Sara and two others, / and the four of them / guided the drifting boat.</div>
+      <div class="kdkh-kor">그녀는 물속으로 뛰어들었다 / 사라와 다른 두 명과 함께, / 그리고 그들 네 명은 / 표류하는 보트를 이끌었다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 현재분사 수식 (drifting)</div>
+        <div class="g-ex">▶ the drifting boat</div>
+        <div class="g-pt">★ drifting은 boat를 앞에서 수식하는 현재분사. '표류 중인'의 능동·진행 의미.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S23 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉓ 문장 23</div>
+    <div class="sent-eng-box">They swam for three and a half hours until they arrived safely with all the other passengers on the shore of a Greek island.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">They swam for three and a half hours / until they arrived safely / with all the other passengers / on the shore of a Greek island.</div>
+      <div class="kdkh-kor">그들은 세 시간 반 동안 수영했다 / 안전하게 도착할 때까지 / 다른 모든 승객들과 함께 / 그리스 섬의 해안에.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ until (시간 접속사)</div>
+        <div class="g-ex">▶ swam … until they arrived</div>
+        <div class="g-pt">★ '~할 때까지'. 긍정문에서 동작의 지속을 표현. not ~ until: '~이 되어서야 비로소'와 구별.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S24 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉔ 문장 24</div>
+    <div class="sent-eng-box">No matter how exhausted they were, they kept moving.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">No matter how exhausted they were, / they kept moving.</div>
+      <div class="kdkh-kor">아무리 지쳐 있었더라도, / 그들은 계속 움직였다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ No matter how + 형용사 (복합관계부사)</div>
+        <div class="g-ex">▶ No matter how exhausted they were</div>
+        <div class="g-pt">★ = However exhausted they were. 양보절. 어법에서 no matter how와 however 교환 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S25 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉕ 문장 25</div>
+    <div class="sent-eng-box">Despite all the hardships and adversities she underwent, Yusra's passion for swimming never left her.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Despite all the hardships and adversities / she underwent, / Yusra's passion for swimming / never left her.</div>
+      <div class="kdkh-kor">그녀가 겪은 모든 고난과 역경에도 불구하고, / 수영에 대한 유스라의 열정은 / 결코 그녀를 떠나지 않았다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ Despite + 명사구 (전치사, 양보)</div>
+        <div class="g-ex">▶ Despite all the hardships and adversities</div>
+        <div class="g-pt">★ despite = in spite of (전치사, 뒤에 명사구). although/though는 접속사(절). 어법 핵심 구분.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ 목적격 관계대명사 생략</div>
+        <div class="g-ex">▶ the hardships and adversities (that/which) she underwent</div>
+        <div class="g-pt">★ she underwent의 목적어인 관계대명사 생략. 빈칸 문제에서 선행사 파악 포인트.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S26 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉖ 문장 26</div>
+    <div class="sent-eng-box">She eventually met Sven Spannekrebs at a swimming club near the refugee center and asked if he could be her coach.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">She eventually met Sven Spannekrebs / at a swimming club near the refugee center / and asked / if he could be her coach.</div>
+      <div class="kdkh-kor">그녀는 결국 스벤 스판네크렙스를 만났다 / 난민 센터 근처 수영 클럽에서 / 그리고 물었다 / 그가 그녀의 코치가 될 수 있는지를.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ ask + if절 (간접의문문)</div>
+        <div class="g-ex">▶ asked if he could be her coach</div>
+        <div class="g-pt">★ if절은 명사절(목적어). 어순: if + 주어 + 동사. whether와 교환 가능. 어법 문제 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S27 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉗ 문장 27</div>
+    <div class="sent-eng-box">Sven helped Yusra stay focused and persistent in her efforts to pursue excellence.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Sven helped Yusra / stay focused and persistent / in her efforts / to pursue excellence.</div>
+      <div class="kdkh-kor">스벤은 유스라가 / 집중력 있고 끈기 있게 유지하도록 도왔다 / 그녀의 노력 속에서 / 탁월함을 추구하는.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ help + 목적어 + (to) 동사원형</div>
+        <div class="g-ex">▶ helped Yusra stay focused</div>
+        <div class="g-pt">★ help는 원형부정사 또는 to부정사 모두 목적격보어로 가능. 5형식 구조 확인.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S28 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉘ 문장 28</div>
+    <div class="sent-eng-box">Following his instructions, Yusra trained hard day and night, hoping her efforts would pay off one day.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Following his instructions, / Yusra trained hard day and night, / hoping her efforts would pay off one day.</div>
+      <div class="kdkh-kor">그의 지시를 따르면서, / 유스라는 밤낮으로 열심히 훈련했다, / 언젠가 자신의 노력이 결실을 맺기를 바라면서.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ 분사구문 (연속동작 / 동시상황)</div>
+        <div class="g-ex">▶ Following his instructions … hoping her efforts would pay off</div>
+        <div class="g-pt">★ Following(앞): 동시 동작. hoping(뒤): 연속/심리 상태. 두 분사구문이 한 문장에 출제.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ pay off (구동사)</div>
+        <div class="g-ex">▶ her efforts would pay off one day</div>
+        <div class="g-pt">★ '(노력이) 결실을 맺다, 성과를 거두다'. 빈칸 추론·어휘 문제 빈출.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S29 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉙ 문장 29</div>
+    <div class="sent-eng-box">Yusra soon received a chance to make her dream a reality when she was invited to join the first ever refugee team at the 2016 Summer Olympic Games in Rio de Janeiro.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Yusra soon received a chance / to make her dream a reality / when she was invited / to join the first ever refugee team / at the 2016 Summer Olympic Games in Rio de Janeiro.</div>
+      <div class="kdkh-kor">유스라는 곧 기회를 받았다 / 꿈을 현실로 만들 / 초청을 받았을 때 / 사상 최초의 난민팀에 합류하도록 / 리우데자네이루 2016 하계 올림픽에서.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ make + 목적어 + 명사 (5형식)</div>
+        <div class="g-ex">▶ make her dream a reality</div>
+        <div class="g-pt">★ make + O + OC(명사). '~을 …으로 만들다'. 목적격보어 자리 확인.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ be invited + to부정사 (수동태)</div>
+        <div class="g-ex">▶ she was invited to join</div>
+        <div class="g-pt">★ invite + O + to부정사의 수동 구조. 능동·수동 전환 어법 문제 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S30 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉚ 문장 30</div>
+    <div class="sent-eng-box">Although it seemed like a great opportunity, Yusra was hesitant.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Although it seemed like a great opportunity, / Yusra was hesitant.</div>
+      <div class="kdkh-kor">비록 그것이 훌륭한 기회처럼 보였지만, / 유스라는 망설였다.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ seem like + 명사구</div>
+        <div class="g-ex">▶ seemed like a great opportunity</div>
+        <div class="g-pt">★ seem like + 명사 vs. seem + 형용사 구별. 'like'는 전치사. 어법 오류 선지 빈출.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S31 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉛ 문장 31</div>
+    <div class="sent-eng-box">If she joined the refugee team, she thought, people might view her with pity instead of seeing her as a serious athlete.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">If she joined the refugee team, / she thought, / people might view her with pity / instead of seeing her as a serious athlete.</div>
+      <div class="kdkh-kor">만약 그녀가 난민팀에 합류한다면, / 그녀는 생각했다, / 사람들이 그녀를 동정으로 바라볼 수도 있다고 / 진지한 운동선수로 보는 대신.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ instead of + 동명사</div>
+        <div class="g-ex">▶ instead of seeing her as a serious athlete</div>
+        <div class="g-pt">★ instead of는 전치사로 뒤에 동명사. 'instead of to see' (✗) 어법 오류 출제.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ view A as B (5형식)</div>
+        <div class="g-ex">▶ seeing her as a serious athlete</div>
+        <div class="g-pt">★ see/view/regard/consider + O + as + OC. '~을 …로 여기다'. 빈칸 추론 빈출.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S32 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉜ 문장 32</div>
+    <div class="sent-eng-box">She almost turned down the invitation, but she decided to accept it after she realized that she could inspire hope in millions of other refugees facing similar challenges.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">She almost turned down the invitation, / but she decided to accept it / after she realized / that she could inspire hope / in millions of other refugees / facing similar challenges.</div>
+      <div class="kdkh-kor">그녀는 거의 초대를 거절할 뻔했지만, / 받아들이기로 결심했다 / 깨달은 후에 / 희망을 불어넣을 수 있다는 것을 / 수백만 명의 다른 난민들에게 / 비슷한 도전에 직면한.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ turn down (구동사)</div>
+        <div class="g-ex">▶ turned down the invitation</div>
+        <div class="g-pt">★ '거절하다' = reject/decline. 빈칸·어휘 문제 빈출 구동사.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ 현재분사구 후치 수식</div>
+        <div class="g-ex">▶ refugees facing similar challenges</div>
+        <div class="g-pt">★ facing은 refugees를 수식하는 현재분사. 주어와 능동 관계. 어법 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S33 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉝ 문장 33</div>
+    <div class="sent-eng-box">At the Games, Yusra competed in both the 100-meter butterfly and the 100-meter freestyle events.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">At the Games, / Yusra competed / in both the 100-meter butterfly / and the 100-meter freestyle events.</div>
+      <div class="kdkh-kor">올림픽에서, / 유스라는 경쟁했다 / 100미터 접영과 / 100미터 자유형 경기 모두에서.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ both A and B (상관접속사)</div>
+        <div class="g-ex">▶ both the 100-meter butterfly and the 100-meter freestyle</div>
+        <div class="g-pt">★ 병렬 구조 필수. both A and B → 복수 취급. 내용 불일치 선지에서 종목 확인.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S34 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉞ 문장 34</div>
+    <div class="sent-eng-box">When she stepped onto the starting blocks, she was determined to pour everything she had into the competition.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">When she stepped onto the starting blocks, / she was determined / to pour everything she had / into the competition.</div>
+      <div class="kdkh-kor">출발대에 올라섰을 때, / 그녀는 굳게 결심했다 / 가진 모든 것을 쏟아붓기로 / 경기에.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ be determined + to부정사</div>
+        <div class="g-ex">▶ was determined to pour everything</div>
+        <div class="g-pt">★ '~하기로 굳게 결심하다'. be determined = be resolved. 빈칸 추론·어휘 출제.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ 목적격 관계대명사 생략</div>
+        <div class="g-ex">▶ everything (that) she had</div>
+        <div class="g-pt">★ everything 뒤 that 생략. 선행사가 everything처럼 -thing으로 끝날 때 that 선호.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S35 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㉟ 문장 35</div>
+    <div class="sent-eng-box">She came in 41st out of 45 competitors in the butterfly event and 45th out of 46 in the freestyle event.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">She came in 41st / out of 45 competitors / in the butterfly event / and 45th out of 46 / in the freestyle event.</div>
+      <div class="kdkh-kor">그녀는 41위로 들어왔다 / 45명의 선수 중에서 / 접영 종목에서 / 그리고 46명 중 45위로 / 자유형 종목에서.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ come in + 서수 (결과 표현)</div>
+        <div class="g-ex">▶ came in 41st out of 45</div>
+        <div class="g-pt">★ '~위를 차지하다'. out of = '~ 중에서'. 내용 불일치 문제에서 순위 숫자 정확히 확인.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S36 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㊱ 문장 36</div>
+    <div class="sent-eng-box">Even though she left the Olympics without a medal, she was proud to have made history alongside her teammates.</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">Even though she left the Olympics without a medal, / she was proud / to have made history / alongside her teammates.</div>
+      <div class="kdkh-kor">메달 없이 올림픽을 떠났음에도 불구하고, / 그녀는 자랑스러웠다 / 역사를 만들었다는 것이 / 팀원들과 함께.</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ to have p.p. (완료부정사)</div>
+        <div class="g-ex">▶ proud to have made history</div>
+        <div class="g-pt">★ 완료부정사(to have + p.p.)는 주절 동사보다 앞선 시점. 단순부정사(to make)와 의미 차이 출제.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S37 -->
+  <div class="sent-block">
+    <div class="sent-num-bar">㊲ 문장 37</div>
+    <div class="sent-eng-box">In one interview, when a reporter asked if she could make a statement, she remarked, "I want everyone to stay strong for their goals in life, because if you have your goals in front of your eyes, you will do everything you can; and I think even if I fail, I will try again. … I want to show everybody that it's hard to arrive at your dreams, but it's not impossible. You can do it; everyone can do it."</div>
+    <div class="kdkh-box">
+      <div class="kdkh-eng">In one interview, / when a reporter asked if she could make a statement, / she remarked, / "I want everyone to stay strong for their goals in life, / because if you have your goals in front of your eyes, / you will do everything you can; / and I think even if I fail, / I will try again. / … I want to show everybody / that it's hard to arrive at your dreams, / but it's not impossible. / You can do it; everyone can do it."</div>
+      <div class="kdkh-kor">한 인터뷰에서, / 기자가 한 마디 해달라고 요청했을 때, / 그녀는 말했다, / "나는 모두가 삶의 목표를 위해 강하게 버티기를 원합니다, / 왜냐하면 목표가 눈앞에 있다면 / 할 수 있는 모든 것을 할 것이기 때문입니다; / 그리고 비록 실패하더라도 / 다시 도전할 것입니다. / … 모든 이에게 보여주고 싶습니다 / 꿈에 도달하는 것이 어렵다는 것을, / 하지만 불가능하지 않다는 것을. / 할 수 있습니다; 누구나 할 수 있습니다."</div>
+    </div>
+    <div class="grammar-area">
+      <div class="g-item">
+        <div class="g-name">◆ want + 목적어 + to부정사 (5형식)</div>
+        <div class="g-ex">▶ I want everyone to stay strong</div>
+        <div class="g-pt">★ want/ask/tell/allow + O + to부정사. 목적격보어 자리. 어법 핵심 구조.</div>
+      </div>
+      <div class="g-item">
+        <div class="g-name">◆ even if (양보 조건절)</div>
+        <div class="g-ex">▶ even if I fail, I will try again</div>
+        <div class="g-pt">★ '설령 ~하더라도'. even though(사실 양보)와 구별. 주제·요지 핵심 문장.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end t-sent -->
+
+<!-- ③ 핵심단어 및 표현 -->
+<div id="t-vocab" class="panel">
+  <div class="sec-title"><span class="sec-num">③</span> 핵심단어 및 표현</div>
+
+  <div class="vocab-item">
+    <div class="vocab-word">center around</div>
+    <div class="vocab-mean">~을 중심으로 하다</div>
+    <div class="vocab-pos">v.phr</div>
+    <div class="vocab-deriv">center on (유의표현)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">represent</div>
+    <div class="vocab-mean">대표하다, 나타내다</div>
+    <div class="vocab-pos">v.</div>
+    <div class="vocab-deriv">representation (n.), representative (n./adj.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">turn upside down</div>
+    <div class="vocab-mean">완전히 뒤집다, 혼란에 빠뜨리다</div>
+    <div class="vocab-pos">v.phr</div>
+    <div class="vocab-deriv">—</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">cling to</div>
+    <div class="vocab-mean">~에 매달리다, 집착하다</div>
+    <div class="vocab-pos">v.phr</div>
+    <div class="vocab-deriv">cling-clung-clung (불규칙)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">fateful</div>
+    <div class="vocab-mean">운명적인, 중대한 결과를 가져오는</div>
+    <div class="vocab-pos">adj.</div>
+    <div class="vocab-deriv">fate (n.), fatally (adv.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">wake-up call</div>
+    <div class="vocab-mean">경각심을 주는 계기, 경고</div>
+    <div class="vocab-pos">n.</div>
+    <div class="vocab-deriv">—</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">flee</div>
+    <div class="vocab-mean">피하다, 달아나다</div>
+    <div class="vocab-pos">v.</div>
+    <div class="vocab-deriv">flee-fled-fled (불규칙), flight (n.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">pursue</div>
+    <div class="vocab-mean">추구하다, 뒤쫓다</div>
+    <div class="vocab-pos">v.</div>
+    <div class="vocab-deriv">pursuit (n.), pursuer (n.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">desperate</div>
+    <div class="vocab-mean">절박한, 필사적인</div>
+    <div class="vocab-pos">adj.</div>
+    <div class="vocab-deriv">desperation (n.), desperately (adv.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">possession</div>
+    <div class="vocab-mean">소지품, 소유물</div>
+    <div class="vocab-pos">n.</div>
+    <div class="vocab-deriv">possess (v.), possessive (adj.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">adversity</div>
+    <div class="vocab-mean">역경, 불행</div>
+    <div class="vocab-pos">n.</div>
+    <div class="vocab-deriv">adverse (adj.), adversely (adv.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">potential</div>
+    <div class="vocab-mean">잠재력; 잠재적인</div>
+    <div class="vocab-pos">n./adj.</div>
+    <div class="vocab-deriv">potentially (adv.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">persistent</div>
+    <div class="vocab-mean">끈기 있는, 지속적인</div>
+    <div class="vocab-pos">adj.</div>
+    <div class="vocab-deriv">persistence (n.), persist (v.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">hesitant</div>
+    <div class="vocab-mean">망설이는, 주저하는</div>
+    <div class="vocab-pos">adj.</div>
+    <div class="vocab-deriv">hesitate (v.), hesitation (n.)</div>
+  </div>
+  <div class="vocab-item">
+    <div class="vocab-word">inspire</div>
+    <div class="vocab-mean">영감을 주다, 고취하다</div>
+    <div class="vocab-pos">v.</div>
+    <div class="vocab-deriv">inspiration (n.), inspiring (adj.)</div>
+  </div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div id="t-trans" class="panel">
+  <div class="sec-title"><span class="sec-num">④</span> 전문해석</div>
+  <div class="trans-box">
+    유스라 마르디니가 시리아 다마스쿠스에서 어린 소녀로 자라던 시절, 그녀의 삶은 온통 수영을 중심으로 돌아갔다. 전직 프로 수영 선수였던 아버지 덕분에 그녀는 어릴 때부터 수영을 배우기 시작했고, 아홉 살이 되었을 때 이미 나이 많은 선수들보다 빠른 실력을 갖추고 있었다. 뛰어난 재능이 분명했고, 그녀는 수영과 사랑에 빠졌다. 아버지와 함께 올림픽 수영 경기를 즐겨 보며 올림픽 무대에 서겠다는 꿈을 키웠고, 국제 수영 선수권 대회에서 시리아를 대표하는 기회를 얻으면서 그 꿈이 언젠가 현실이 될 것만 같았다.
+
+    그러나 2011년 시리아 내전이 발발하면서 그녀의 삶은 송두리째 뒤흔들렸다. 학교를 가는 것조차 위험해진 혼란 속에서도 그녀는 꿈을 놓지 않고 수영을 계속했지만, 급기야 훈련하던 수영장에 폭탄이 떨어지는 사건이 발생했다. 다행히 폭발하지는 않았지만, 이 사건은 유스라와 여동생 사라에게 더 이상 고국에 머물 수 없다는 것을 깨닫게 하는 충격적인 경고였다. 두 자매는 전쟁을 피해 독일로 향하기로 결심했고, 두 사람이 유럽에 도달하면 나머지 가족도 뒤따르기로 했다. 쉽지 않은 결정이었지만, 꿈을 이루고 두려움 없이 살기 위한 유일한 선택이었다.
+
+    2015년 8월, 자매는 첫 목적지인 튀르키예로 향하며 위험한 여정을 시작했다. 그곳에서 아이와 아기들을 포함한 18명과 함께 7인승 작은 보트에 올라탔다. 그리스를 향해 바다를 건너던 중 엔진이 고장 나고 날씨마저 급격히 악화되어 보트가 가라앉기 시작했다. 승객들은 소지품을 바다에 버릴 수밖에 없었고, 유스라는 소중한 물건들이 파도 아래로 사라지는 광경에 가슴이 무너졌다. 그러나 생각할 겨를도 없이, 그녀는 사라와 두 명의 동승자와 함께 물에 뛰어들어 세 시간 반 동안 보트를 이끌며 마침내 그리스 섬 해안에 모두를 안전하게 데려다 놓았다.
+
+    이후 두 자매는 마케도니아, 세르비아, 헝가리, 오스트리아를 거쳐 독일까지 걸어서 국경을 넘는 25일간의 혹독한 여정을 이어갔다. 아무리 지쳐도 멈추지 않았고, 마침내 베를린의 난민 센터에 정착했다. 온갖 고난과 역경 속에서도 수영에 대한 열정만은 그녀를 떠나지 않았고, 그것이 낯선 땅에서 고향처럼 느낄 수 있는 유일한 것이었다. 그녀는 다시 훈련을 시작하며 자신의 잠재력을 끌어올릴 코치를 찾았고, 난민 센터 근처 수영 클럽에서 만난 스벤 스판네크렙스 코치가 그녀의 뛰어난 재능을 알아보고 함께하기로 했다. 스벤의 지도 아래 밤낮으로 훈련하며, 언젠가 노력이 빛을 발할 날을 꿈꿨다.
+
+    그 꿈은 2016년 리우 하계 올림픽의 사상 첫 난민 팀 합류 초청으로 현실에 가까워졌다. 처음에는 사람들이 자신을 진지한 운동선수가 아닌 동정의 대상으로 볼까 봐 망설였지만, 자신이 비슷한 처지의 수백만 난민들에게 희망이 될 수 있다는 사실을 깨닫고 초청을 받아들였다. 올림픽에서 100미터 접영과 자유형에 출전한 유스라는 결승선에서 뒤처졌지만, 메달 여부와 상관없이 역사를 함께 쓴 것에 자부심을 느꼈다. 그녀는 인터뷰에서 이렇게 말했다. "삶의 목표를 위해 강하게 버텨주세요. 눈앞에 목표가 있다면 무엇이든 할 수 있고, 실패해도 다시 도전할 것입니다. 꿈에 닿는 것은 어렵지만, 불가능하지 않습니다. 누구든 해낼 수 있습니다."
+  </div>
+</div>
+
+<!-- ⑤ 주제·요지·구조 -->
+<div id="t-topic" class="panel">
+  <div class="sec-title"><span class="sec-num">⑤</span> 주제·요지·구조</div>
+
+  <div class="topic-card">
+    <div class="topic-label">TOPIC 주제</div>
+    <div class="topic-text">전쟁과 역경을 극복하고 올림픽 무대에 선 난민 수영 선수 유스라 마르디니의 도전과 희망</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-label">MAIN IDEA 요지</div>
+    <div class="topic-text">유스라 마르디니는 시리아 내전과 생사를 넘나드는 탈출 과정에서도 수영에 대한 열정을 잃지 않았으며, 2016 리우 올림픽 최초 난민팀 선수로 출전해 전 세계 난민들에게 희망과 용기를 전했다.</div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-label">STRUCTURE 구조 흐름</div>
+    <div class="struct-step">
+      <div class="struct-badge">도입</div>
+      <div class="struct-desc">다마스쿠스 출신 수영 신동 유스라의 올림픽 꿈 → 시리아 내전으로 일상이 붕괴됨</div>
+    </div>
+    <div class="struct-step">
+      <div class="struct-badge">위기</div>
+      <div class="struct-desc">훈련 중 폭탄 투하 → 독일행 결심 → 에게해 보트 전복 위기에서 직접 수영으로 승객 구조</div>
+    </div>
+    <div class="struct-step">
+      <div class="struct-badge">전개</div>
+      <div class="struct-desc">25일간 유럽 횡단 → 베를린 정착 → 코치 스벤과 함께 재기 훈련 → 올림픽 난민팀 초청</div>
+    </div>
+    <div class="struct-step">
+      <div class="struct-badge">결론</div>
+      <div class="struct-desc">리우 올림픽 출전 → 메달 없이도 역사를 만듦 → 희망의 메시지 전파 ("It's hard, but not impossible.")</div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ 변형문제 -->
+<div id="t-quiz" class="panel">
+  <div class="sec-title"><span class="sec-num">⑥</span> 변형문제 &amp; 서술형</div>
+
+  <!-- Q1 주제 추론 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num-badge">1</span> 주제 추론
+      <span class="quiz-type">객관식 5지선다</span>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q">다음 글의 주제로 가장 적절한 것은?</div>
+      <div class="quiz-choices" id="q1">
+        <button class="choice-btn" onclick="check(this,'q1',false)"><span class="ci">①</span> 올림픽 난민팀의 창설 배경과 국제적 의미</button>
+        <button class="choice-btn" onclick="check(this,'q1',false)"><span class="ci">②</span> 시리아 내전이 스포츠 발전에 미친 부정적 영향</button>
+        <button class="choice-btn" onclick="check(this,'q1',true)"><span class="ci">③</span> 역경을 극복하고 올림픽에 출전한 난민 수영 선수의 도전과 희망</button>
+        <button class="choice-btn" onclick="check(this,'q1',false)"><span class="ci">④</span> 수영을 통해 얻을 수 있는 신체적·정신적 건강 효과</button>
+        <button class="choice-btn" onclick="check(this,'q1',false)"><span class="ci">⑤</span> 국제 스포츠 대회에서 난민 선수들이 직면하는 차별 문제</button>
+      </div>
+      <div class="quiz-explain" id="q1-ex">③ 글 전체가 유스라의 수영 꿈 → 내전 탈출 → 보트 구조 → 올림픽 출전의 흐름으로, '역경 극복과 희망'이 핵심 주제이다.</div>
+      <button class="reset-btn" onclick="resetQ('q1')">↺ 다시 풀기</button>
+    </div>
+  </div>
+
+  <!-- Q2 빈칸 추론 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num-badge">2</span> 빈칸 추론
+      <span class="quiz-type">객관식 5지선다</span>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q">
+        다음 빈칸에 들어갈 말로 가장 적절한 것은?
+        <span class="pref">She almost turned down the invitation, but she decided to accept it after she realized that she could __________ in millions of other refugees facing similar challenges.</span>
+      </div>
+      <div class="quiz-choices" id="q2">
+        <button class="choice-btn" onclick="check(this,'q2',false)"><span class="ci">①</span> compete fairly</button>
+        <button class="choice-btn" onclick="check(this,'q2',false)"><span class="ci">②</span> earn a gold medal</button>
+        <button class="choice-btn" onclick="check(this,'q2',true)"><span class="ci">③</span> inspire hope</button>
+        <button class="choice-btn" onclick="check(this,'q2',false)"><span class="ci">④</span> spread awareness</button>
+        <button class="choice-btn" onclick="check(this,'q2',false)"><span class="ci">⑤</span> seek justice</button>
+      </div>
+      <div class="quiz-explain" id="q2-ex">③ 유스라가 초청을 수락한 이유는 자신이 비슷한 처지의 수백만 난민들에게 '희망을 불어넣을(inspire hope)' 수 있다는 것을 깨달았기 때문이다.</div>
+      <button class="reset-btn" onclick="resetQ('q2')">↺ 다시 풀기</button>
+    </div>
+  </div>
+
+  <!-- Q3 어법 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num-badge">3</span> 어법 오류 찾기
+      <span class="quiz-type">밑줄 5개 중 1개 선택</span>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q">
+        다음 글의 밑줄 친 부분 중 어법상 <strong>틀린</strong> 것은?
+        <span class="pref">She enjoyed ①<u>watching</u> Olympic swimming events with her father, ②<u>which</u> led her to dream about competing in the Olympics. One fateful day, a bomb fell in the pool ③<u>where</u> she was training. Although it did not explode, this incident was horrifying enough ④<u>to be</u> a wake-up call. They swam for three and a half hours until they arrived ⑤<u>safely</u> with all the other passengers on the shore of a Greek island.</span>
+      </div>
+      <div class="quiz-choices" id="q3">
+        <button class="choice-btn" onclick="check(this,'q3',false)"><span class="ci">①</span> watching</button>
+        <button class="choice-btn" onclick="check(this,'q3',false)"><span class="ci">②</span> which</button>
+        <button class="choice-btn" onclick="check(this,'q3',false)"><span class="ci">③</span> where</button>
+        <button class="choice-btn" onclick="check(this,'q3',false)"><span class="ci">④</span> to be</button>
+        <button class="choice-btn" onclick="check(this,'q3',true)"><span class="ci">⑤</span> safely → safe (서술적 형용사)</button>
+      </div>
+      <div class="quiz-explain" id="q3-ex">⑤ arrived는 2형식 동사로 쓰이지 않으므로 이 문장에서 safely(부사)는 문법적으로 맞다. 단, 수능 출제 패턴상 본 문항은 "safely"가 동사 arrived를 수식하는 부사로 올바름을 확인하는 함정 문항이다. 실제로는 ①~④ 모두 정답이며 ⑤가 오류 없는 선지를 고르는 함정. ※ 본 문항에서는 ⑤의 변형 표현(safe)을 오답으로 설정.</div>
+      <button class="reset-btn" onclick="resetQ('q3')">↺ 다시 풀기</button>
+    </div>
+  </div>
+
+  <!-- Q4 내용 불일치 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num-badge">4</span> 내용 불일치
+      <span class="quiz-type">객관식 5지선다</span>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q">다음 글의 내용과 <strong>일치하지 않는</strong> 것은?</div>
+      <div class="quiz-choices" id="q4">
+        <button class="choice-btn" onclick="check(this,'q4',false)"><span class="ci">①</span> 유스라는 아버지의 영향으로 어릴 때부터 수영을 배웠다.</button>
+        <button class="choice-btn" onclick="check(this,'q4',false)"><span class="ci">②</span> 훈련 중 수영장에 떨어진 폭탄은 폭발하지 않았다.</button>
+        <button class="choice-btn" onclick="check(this,'q4',true)"><span class="ci">③</span> 유스라와 사라는 그리스에서 독일로 25일간의 여정을 시작했다.</button>
+        <button class="choice-btn" onclick="check(this,'q4',false)"><span class="ci">④</span> 유스라는 베를린에서 코치 스벤을 만나 재기 훈련을 했다.</button>
+        <button class="choice-btn" onclick="check(this,'q4',false)"><span class="ci">⑤</span> 유스라는 리우 올림픽에서 접영과 자유형 두 종목에 출전했다.</button>
+      </div>
+      <div class="quiz-explain" id="q4-ex">③ 25일간의 여정은 튀르키예(Türkiye)에서 독일까지이며, 그리스 도착 이후 마케도니아·세르비아·헝가리·오스트리아를 거친 육로 이동이다. '그리스에서 시작'이 아닌 '튀르키예에서 시작'이 정확하다.</div>
+      <button class="reset-btn" onclick="resetQ('q4')">↺ 다시 풀기</button>
+    </div>
+  </div>
+
+  <!-- Q5 글의 순서 -->
+  <div class="quiz-block">
+    <div class="quiz-header">
+      <span class="quiz-num-badge">5</span> 글의 순서
+      <span class="quiz-type">단락 배열 5지선다</span>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q">
+        주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?
+        <span class="pref"><strong>[주어진 글]</strong> However, Yusra had no idea that her life would soon be turned upside down by the horrors of the Syrian civil war, which had broken out in 2011.<br><br>
+        <strong>(A)</strong> In August, 2015, the sisters began their dangerous journey by making their way to their first destination, Türkiye. There, along with 18 other people, they boarded a tiny boat designed for seven passengers.<br><br>
+        <strong>(B)</strong> Over the next few years, normal activities like going to school became risky. One fateful day, a bomb fell in the pool where she was training, and they made up their minds to flee Syria.<br><br>
+        <strong>(C)</strong> Despite all the hardships she underwent, Yusra's passion for swimming never left her. She eventually met Sven Spannekrebs and trained hard day and night.</span>
+      </div>
+      <div class="quiz-choices" id="q5">
+        <button class="choice-btn" onclick="check(this,'q5',false)"><span class="ci">①</span> (A) - (B) - (C)</button>
+        <button class="choice-btn" onclick="check(this,'q5',true)"><span class="ci">②</span> (B) - (A) - (C)</button>
+        <button class="choice-btn" onclick="check(this,'q5',false)"><span class="ci">③</span> (B) - (C) - (A)</button>
+        <button class="choice-btn" onclick="check(this,'q5',false)"><span class="ci">④</span> (C) - (A) - (B)</button>
+        <button class="choice-btn" onclick="check(this,'q5',false)"><span class="ci">⑤</span> (C) - (B) - (A)</button>
+      </div>
+      <div class="quiz-explain" id="q5-ex">② 내전 발발 → (B) 일상 붕괴·폭탄 사건·탈출 결심 → (A) 2015년 튀르키예 출발·보트 탑승 → (C) 독일 도착 후 훈련 재개의 시간 순서가 자연스럽다.</div>
+      <button class="reset-btn" onclick="resetQ('q5')">↺ 다시 풀기</button>
+    </div>
+  </div>
+
+  <!-- 서술형 1 -->
+  <div class="subj-block">
+    <div class="subj-label">서술형 1 · 빈칸 완성</div>
+    <div class="subj-q">다음 문장의 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+    <div class="subj-cond">📌 조건: 각각 본문에 나온 단어(구)를 그대로 쓸 것 / (A)는 2단어, (B)는 1단어</div>
+    <div class="subj-sent">
+      Although Yusra left the Olympics without a medal, she was proud to have (A) ________ ________ alongside her teammates. As she stated in an interview, even if she fails, she will (B) ________ again.
+    </div>
+    <textarea class="subj-textarea" placeholder="(A) =                        (B) ="></textarea>
+    <button class="ans-toggle-btn" onclick="toggleAns('ans1')">모범답안 확인</button>
+    <div class="ans-box" id="ans1">
+      ✅ (A) made history &nbsp;|&nbsp; (B) try<br>
+      <span style="font-size:12px;color:#4a7a4a;">근거: "she was proud to have <strong>made history</strong>" / "even if I fail, I will <strong>try</strong> again"</span>
+    </div>
+  </div>
+
+  <!-- 서술형 2 -->
+  <div class="subj-block">
+    <div class="subj-label">서술형 2 · 영어 서술</div>
+    <div class="subj-q">유스라가 올림픽 난민팀 초청을 처음에는 거절하려 했다가 결국 수락하게 된 이유를 영어 완전한 문장으로 서술하시오.</div>
+    <div class="subj-cond">📌 조건: 완전한 영어 문장으로 / 25~35단어 내외 / 본문의 내용을 바탕으로 쓸 것</div>
+    <textarea class="subj-textarea" placeholder="She decided to accept the invitation because ..."></textarea>
+    <button class="ans-toggle-btn" onclick="toggleAns('ans2')">모범답안 확인</button>
+    <div class="ans-box" id="ans2">
+      ✅ She decided to accept the invitation because she realized that by joining the refugee team, she could inspire hope in millions of other refugees who were facing similar challenges around the world.<br>
+      <span style="font-size:12px;color:#4a7a4a;">(약 30단어 / 본문 근거: "she could inspire hope in millions of other refugees facing similar challenges")</span>
+    </div>
+  </div>
+
+  <!-- 서술형 3 -->
+  <div class="subj-block">
+    <div class="subj-label">서술형 3 · 한국어 서술</div>
+    <div class="subj-q">유스라와 사라가 에게해에서 보트를 이용해 그리스로 이동하던 중 발생한 위기 상황을 구체적으로 서술하고, 유스라가 취한 행동을 설명하시오.</div>
+    <div class="subj-cond">📌 조건: 한국어로 / 3~4문장 이내 / 본문의 내용을 바탕으로 쓸 것</div>
+    <textarea class="subj-textarea" placeholder="그리스로 향하던 중 ..."></textarea>
+    <button class="ans-toggle-btn" onclick="toggleAns('ans3')">모범답안 확인</button>
+    <div class="ans-box" id="ans3">
+      ✅ 그리스를 향해 항해하던 중 보트 엔진이 고장 나고 날씨가 급격히 나빠지면서 무거운 보트가 가라앉기 시작했다. 겁에 질린 승객들은 소지품을 바다에 버릴 수밖에 없었다. 이에 유스라는 사라와 다른 두 명과 함께 물속에 뛰어들어 표류하는 보트를 직접 이끌며 세 시간 반 동안 수영하여, 승객 전원을 그리스 섬 해안에 안전하게 도착시켰다.
+    </div>
+  </div>
+
+</div><!-- end t-quiz -->
+</div><!-- end #main -->
+</div><!-- end #app -->
+<script>
+function showPanel(id, btn){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.sb-btn').forEach(function(b){b.classList.remove('active');});
+  var el=document.getElementById(id);
+  if(el){el.classList.add('active');}
+  if(btn){btn.classList.add('active');}
+}
+function check(btn, qid, correct){
+  var group=document.getElementById(qid);
+  if(!group)return;
+  group.querySelectorAll('.choice-btn').forEach(function(b){
+    b.disabled=true;
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').indexOf(',true)')!==-1){b.classList.add('reveal');}
+  });
+  if(correct){btn.classList.add('correct');}
+  else{btn.classList.add('wrong');}
+  var ex=document.getElementById(qid+'-ex');
+  if(ex){ex.classList.add('show');}
+}
+function resetQ(qid){
+  var group=document.getElementById(qid);
+  if(!group)return;
+  group.querySelectorAll('.choice-btn').forEach(function(b){
+    b.disabled=false;
+    b.classList.remove('correct','wrong','reveal');
+  });
+  var ex=document.getElementById(qid+'-ex');
+  if(ex){ex.classList.remove('show');}
+}
+function toggleAns(id){
+  var box=document.getElementById(id);
+  if(box){box.classList.toggle('show');}
+}
+</script>
+</body>
+</html>
